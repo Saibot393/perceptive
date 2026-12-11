@@ -564,7 +564,7 @@ class VisionUtils {
 			
 			let vRegions = canvas.scene.regions.filter(vRegion => true);
 			
-			vRegions = vRegions.filter(vRegion => vRegion.object.testPoint(pPoint, pPoint.elevation)); //replace with token set
+			vRegions = vRegions.filter(vRegion => vRegion.object?.testPoint(pPoint, pPoint.elevation)); //replace with token set
 			
 			let vBehaviours = [];
 			
