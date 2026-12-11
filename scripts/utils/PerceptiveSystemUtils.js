@@ -86,7 +86,7 @@ class PerceptiveSystemUtils {
 				
 				let vSkill = "";
 				
-				if (vSystemInfo) {
+				if (vSystemInfo || pMessage.system) {
 					switch (game.system.id) {
 						case cPf2eName:
 							vSkill = Object.keys(Pf2eSkillDictionary).find(vKey => Pf2eSkillDictionary[vKey] == vSystemInfo?.modifierName);
@@ -96,9 +96,9 @@ class PerceptiveSystemUtils {
 							return vSystemInfo.context?.type == "perception-check";
 							break;
 						case cDnD5e:
-							pInfos["skill"] = vSystemInfo.roll?.skillId;
+							pInfos["skill"] = vSystemInfo?.roll?.skillId ?? pMessage.system?.skill;
 						
-							return vSystemInfo.roll?.skillId == "prc";
+							return vSystemInfo?.roll?.skillId == "prc" || (pMessage.system?.type == "ability" && pMessage.system?.skill == "prc");
 							break;
 						case cAdvanced5e:
 							return vSystemInfo.rollData?.find(vRoll => vRoll.label.includes(CONFIG.A5E.skills.prc));
@@ -137,14 +137,14 @@ class PerceptiveSystemUtils {
 		if (pMessage.isRoll) {
 			if (PerceptiveSystemUtils.canAutodetectSkillRolls()) {
 				let vSystemInfo = pMessage.flags?.[game.system.id];
-				if (vSystemInfo) {
+				if (vSystemInfo || pMessage.system) {
 					switch (game.system.id) {
 						case cPf2eName:
 							let vSkillName
 							return vSystemInfo.context?.domains.includes("check") && vSystemInfo.context.domains.includes("stealth")
 							break;
 						case cDnD5e:
-							return vSystemInfo.roll?.type == "skill" && vSystemInfo.roll.skillId == "ste";
+							return (vSystemInfo?.roll?.type == "skill" && vSystemInfo?.roll.skillId == "ste") || (pMessage.system?.type == "ability" && pMessage.system?.skill == "ste");
 							break;
 						case cAdvanced5e:
 							return vSystemInfo.rollData?.find(vRoll => vRoll.label.includes(CONFIG.A5E.skills.ste));
