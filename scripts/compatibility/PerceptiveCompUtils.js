@@ -490,11 +490,11 @@ class PerceptiveCompUtils {
 			}
 			
 			if (isNaN(vmiddle) && CONFIG.Levels) {
-				let range = CONFIG.Levels.helpers.getRangeForDocument(vdocument);
+				let range = CONFIG.Levels.helpers.getRangeForDocument?.(vdocument);
 				
-				vmiddle = (range.rangeBottom + range.rangeTop)/2;
+				vmiddle = (range?.rangeBottom + range?.rangeTop)/2;
 				
-				if (isNaN(vmiddle) && range.rangeBottom != undefined && range.rangeTop != undefined) {
+				if (isNaN(vmiddle) && range?.rangeBottom != undefined && range?.rangeTop != undefined) {
 					vmiddle = 0;
 				}
 			}
