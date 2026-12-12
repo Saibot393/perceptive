@@ -1,3 +1,6 @@
+## v6.0.11
+- Small fix for region edge case with illumination
+
 ## v6.0.10
 - Fixed D&D5e system compatibility issue for roll message data, rolls should now be recognised correctly again
 
