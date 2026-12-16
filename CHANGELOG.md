@@ -1,3 +1,6 @@
+## v6.0.12
+- Compatibility fix for levels/walls height
+
 ## v6.0.11
 - Small fix for region edge case with illumination
 
