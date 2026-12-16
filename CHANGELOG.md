@@ -1,3 +1,6 @@
+## v6.0.13
+- Fixed bug that could cause the illumination tokne hud indiciator to show up twice upon level change
+
 ## v6.0.12
 - Compatibility fix for levels/walls height
 
