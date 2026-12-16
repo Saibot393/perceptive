@@ -1060,6 +1060,8 @@ class SpottingManager {
 					vIlluminationIcon = cIconBright;
 					break;
 			}
+			
+			pHTML.querySelector(`data-action="${cModuleName}-Illumination"`)?.remove();
 
 			let vButtonHTML = `<div class="control-icon" data-action="${cModuleName}-Illumination" title="${TranslateandReplace("Titles.SpottingInfos.LightLevel.name", {pLevel : Translate("Titles.SpottingInfos.LightLevel.value" + PerceptiveFlags.LightLevel(pToken))})}">
 									<i class="${vIlluminationIcon}" style="display:flex"></i>
