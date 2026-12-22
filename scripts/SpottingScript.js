@@ -1061,7 +1061,7 @@ class SpottingManager {
 					break;
 			}
 			
-			pHTML.querySelector(`data-action="${cModuleName}-Illumination"`)?.remove();
+			pHTML.querySelector(`[data-action="${cModuleName}-Illumination]"`)?.remove();
 
 			let vButtonHTML = `<div class="control-icon" data-action="${cModuleName}-Illumination" title="${TranslateandReplace("Titles.SpottingInfos.LightLevel.name", {pLevel : Translate("Titles.SpottingInfos.LightLevel.value" + PerceptiveFlags.LightLevel(pToken))})}">
 									<i class="${vIlluminationIcon}" style="display:flex"></i>
@@ -1118,6 +1118,8 @@ class SpottingManager {
 				vLingeringInput.title = vLingeringDIV.title;
 
 				vLingeringDIV.appendChild(vLingeringInput);
+
+				pHTML.querySelector(`[data-action="${cModuleName}-LingeringAP]"`)?.remove();
 
 				vPositionDIV.appendChild(vLingeringDIV);
 
