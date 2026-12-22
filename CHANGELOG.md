@@ -1,3 +1,6 @@
+## v6.0.14
+- Fixed bug with Token HUD
+
 ## v6.0.13
 - Fixed bug that could cause the illumination tokne hud indiciator to show up twice upon level change
 
